@@ -87,7 +87,7 @@ python berseria_export_model.py CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D
 
 Python will not report any errors if the script crashes when you double-click the script, and no one will be able to help you.  Run from the command line for helpful error messages.
 
-![](https://github.com/eArmada8/berseria_model_tool/blob/master/doc/basic_tutorial_img/01_05.png)
+![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_05.png)
 
 Inside the {Work Folder}/CHR_VEL_HUM_000_CHEST_MI/ folder, you will see 1. all the meshes (.fmt/.ib/.vb/.vgmap files), 2. the materials (material_info.json), 3. the mesh structure including bone palettes and material assignements (mesh_info.json), and 5. a list of all the linked files (including textures) used by this .TOMDLB_D (linked_files.json).
 
