@@ -26,27 +26,12 @@ First, we need to unpack the game assets.  The base assets are in `{Steam}\Tales
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_02.png)
 
-Go into the command line in the base `{COMMON}` folder by typing ```cmd``` into the address bar of the windows explorer menu.  Decrypt the assets with the following command:
+Go into the command line in the base `{COMMON}` folder by typing ```cmd``` into the address bar of the windows explorer menu.  Unpack the assets with the following command:
 
 ```
-tltool.exe decrypt FILEHEADER.TOFHDA FILEHEADER.TOFHDB TLFILE.TLDAT
+tltool.exe unpack --dictionary bers_names.txt --encrypted FILEHEADER.TOFHDA FILEHEADER.TOFHDB TLFILE.TLDAT common
 ```
-
-Delete or rename `FILEHEADER.TOFHDA`, so the game will know to read unencrypted assets, or the game will not load.
-
-Unpack TLFILE.TLDAT into a folder (here I called it `common` but you can call it anything you want).
-
-```
-tltool.exe unpack FILEHEADER.TOFHDB TLFILE.TLDAT common
-```
-
-If you go into the `common` folder at this time, you'll see the files have short hexadecimal names (hashes).  We need to restore the file names (at least the ones we know, we know about 85% of them).  Again, use tltool.exe with the `bers_names.txt` file you downloaded above.
-
-```
-tltool.exe update-names common bers_names.txt
-```
-
-Now you should see that most of the files have actual file names!  Some files will still have hashed names; this is normal.
+This command unpacks all the files and then applies the names in the `bers_names.txt` dictionary.  Some files will still have hashed names; this is normal.
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_03.png)
 
