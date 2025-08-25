@@ -232,7 +232,7 @@ Open `CHR_VEL_HUM_000_ALPHA0_C.dds` and make your changes.  (Again, this is not 
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_03.png)
 
-Save the file in .dds format.  Be sure to save in BC3 (Linear, DXT5) format if there is transparency, or BC1 (Linear, DXT1) if there is no transparency.  If you are not sure, you can always default to BC3 but the file size will be double that of BC1.
+Save the file in .dds format.  Be sure to save in BC3 (Linear, DXT5) format if there is transparency, or BC1 (Linear, DXT1) if there is no transparency.  If you are not sure, you can always default to BC3 but the file size will be double that of BC1.  The game also seems to expect mipmaps, so turn that on as well.
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_04.png)
 
