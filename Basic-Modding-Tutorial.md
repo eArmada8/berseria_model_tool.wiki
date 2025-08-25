@@ -50,7 +50,7 @@ Finding the main model is fairly easy via file names, Velvet is CHR_VEL_HUM_CHES
 | Magilou   | CHR_MGL_HUM_000_CHEST_MI | CHR_BONE_ROS_ALL_000_MI |
 | Rokurou   | CHR_ROK_HUM_000_CHEST_MI | CHR_BONE_DEZ_ALL_000_MI |
 
-If the character you are interested in isn't above, you will have to find the skeleton file (or any compatible file).  There are two ways to find a skeleton.  First, the most accurate way is to use [the Berseria Name Dumper](https://github.com/DaZombieKiller/TalesOfTools/releases/download/1.8/BerseriaNameDumper.zip) from TalesOfTools.  Put winmm.dll in the game's base folder (same folder with `Tales of Berseria.exe`) and load the game, then make the character appear on screen.  Quit the game, and look in the file log `name_db.txt` it created to find the model.  Often the skeleton is loaded at around the same time, assuming it has not been loaded previously (because the dll only adds *new* names that are not already on the list).
+If the character you are modding is not in the table, you will have to find the skeleton file (or any compatible file).  There are two ways to find a skeleton.  First, the most accurate way is to use [the Berseria Name Dumper](https://github.com/DaZombieKiller/TalesOfTools/releases/download/1.8/BerseriaNameDumper.zip) from TalesOfTools.  Put winmm.dll in the game's base folder (same folder with `Tales of Berseria.exe`) and load the game, then make the character appear on screen.  Quit the game, and look in the file log `name_db.txt` it created to find the model.  Often the skeleton is loaded at around the same time, assuming it has not been loaded previously (because the dll only adds *new* names that are not already on the list).
 
 The second way is to copy all the .TOMDLB_D files starting with `CHR_BONE` into the folder with your model and use the exporter, and it will use any file that is compatible.  The skeleton will probably be the wrong size, but the model will export.
 
@@ -202,7 +202,7 @@ You will notice that there is a decoration on the lower cape that is part of her
 
 This time I will change the color of Velvet's outfit (24_CHEST0_VEL_HUM_000_MISHAPE.vb and 25_RED0_VEL_HUM_000_MISHAPE.vb).
 
-Open 24_CHEST0_VEL_HUM_000_MISHAPE.material and 25_RED0_VEL_HUM_000_MISHAPE.material in a text editor such as Notepad.  We can see that the same material is assigned to both meshes, and it is called "ALPHA3_VEL_HUM_000_MAT".
+Open mesh_info.json in a text editor such as Notepad.  We can see that the same material is assigned to both meshes, and it is called `ALPHA3_VEL_HUM_000_MAT`.  *NOTE: You can change which material each mesh is assigned to here.*
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_01.png)
 
@@ -244,4 +244,4 @@ Congratulations on your third mod, you have made it to the end of the basic tuto
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_05.png)
 
-*Optional: Instead of overwriting the original, you can save as a new file, with a new filename.  Then update the name in material_info.json, and repack CHR_VEL_HUM_000_CHEST_MI.TOMDLB_P.  It will look for the new texture file instead.  You will want to use tltool.exe to check for filename hash collision (two different files with the same hash).*
+*Optional: Instead of overwriting the original, you can save as a new file, with a new filename.  Then update the name in material_info.json, and repack CHR_VEL_HUM_000_CHEST_MI.TOMDLB_P.  It will look for the new texture file instead.  You will want to use tltool.exe to check for filename hash collision (two different files with the same hash).  If you want one mesh to use the new texture while leaving the other meshes in the same model alone, you can copy the entire `ALPHA3_VEL_HUM_000_MAT` material, add it to the bottom of the file and give it a new name / internal ID.*
