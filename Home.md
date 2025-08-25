@@ -1,3 +1,5 @@
+![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/ModToolsetBanner.png)
+
 # Tutorials for the Tales of Berseria Model Toolset
 
 - [Basic Modding Tutorial](https://github.com/eArmada8/berseria_model_tool/wiki/Basic-Modding-Tutorial)
