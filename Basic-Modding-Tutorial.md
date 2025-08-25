@@ -12,7 +12,7 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 4. [Install the plugin](https://www.youtube.com/watch?v=z2nvJzkwHHQ&t=360s) (Blender -> Edit menu at top -> Preferences -> Add-ons -> Install, click the link for video.)
 5. Download the [Berseria Model Tool](https://github.com/eArmada8/berseria_model_tool/releases).
 6. Download [tltool.exe from TalesOfTools](https://github.com/DaZombieKiller/TalesOfTools/releases) by DaZombieKiller.
-7. Download the Berseria filename list for TalesOfTools [here](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/bers_names.txt).  Thank you to Meebo (Tales of ABCDE Discord) and DaZombieKiller for providing this file!
+7. Download the Berseria filename list for TalesOfTools [here](https://github.com/eArmada8/berseria_model_tool/raw/refs/heads/main/doc/basic_tutorial_img/bers_names.txt).  Thank you to Meebo (Tales of ABCDE Discord) and DaZombieKiller for providing this file!
 
 ## Obtaining and decompiling a model
 
