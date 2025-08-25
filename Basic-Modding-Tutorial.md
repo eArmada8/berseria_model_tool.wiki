@@ -26,7 +26,7 @@ First, we need to unpack the game assets.  The base assets are in `{Steam}\Tales
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_02.png)
 
-Go into the command line in the base `{COMMON}` folder by typing ```cmd``` into the address bar of the windows explorer menu.  Unpack the assets with the following command:
+Go into the command line in the base `{COMMON}` folder by typing `cmd` into the address bar of the windows explorer menu.  Unpack the assets with the following command:
 
 ```
 tltool.exe unpack --dictionary bers_names.txt --encrypted FILEHEADER.TOFHDA FILEHEADER.TOFHDB TLFILE.TLDAT common
@@ -37,9 +37,9 @@ This command unpacks all the files and then applies the names in the `bers_names
 
 ### Finding the model files
 
-The model files are in two parts: a .TOMDLB_D file and a .TOMDLP_P file (inside the TOMDLB_D folder and TOMDLP_P folder, respectively).  The texture files are also in two parts: a .TOTEXB_D file and a .TOTEXP_P file.  Additionally, character models (and presumably any other model using skeletal animation) have an external skeleton, which is another .TOMDLB_D/.TOMDLP_P file.  *We need both parts of the model for mesh editing, but we only need the .TOMDLB_D part for the external skeleton and the .TOMDLP_P file is actually completely empty.*
+The model files are in two parts: a `.TOMDLB_D` file and a `.TOMDLP_P` file (inside the `TOMDLB_D` folder and `TOMDLP_P` folder, respectively).  The texture files are also in two parts: a `.TOTEXB_D` file and a `.TOTEXP_P` file.  Additionally, character models (and presumably any other model using skeletal animation) have an external skeleton, which is another `.TOMDLB_D`/`.TOMDLP_P` file.  *We need both parts of the model for mesh editing, but we only need the `.TOMDLB_D` part for the external skeleton and the `.TOMDLP_P` file is actually completely empty.*
 
-Finding the main model is fairly easy via file names, Velvet is CHR_VEL_HUM_CHEST_MI.TOMDLB_D (and .TOMDLP_P).  Finding the skeleton is not as easy because they are not internally linked.  Here are the skeletons for the six playable characters:
+Finding the main model is fairly easy via file names, Velvet is `CHR_VEL_HUM_CHEST_MI.TOMDLB_D` (and `CHR_VEL_HUM_CHEST_MI.TOMDLP_P`).  Finding the skeleton is not as easy because they are not internally linked.  Here are the skeletons for the six playable characters:
 
 | Character | Body Model               | External Skeleton       |
 | --------- | ------------------------ | ----------------------- |
@@ -50,11 +50,11 @@ Finding the main model is fairly easy via file names, Velvet is CHR_VEL_HUM_CHES
 | Magilou   | CHR_MGL_HUM_000_CHEST_MI | CHR_BONE_ROS_ALL_000_MI |
 | Rokurou   | CHR_ROK_HUM_000_CHEST_MI | CHR_BONE_DEZ_ALL_000_MI |
 
-If the character you are modding is not in the table, you will have to find the skeleton file (or any compatible file).  There are two ways to find a skeleton.  First, the most accurate way is to use [the Berseria Name Dumper](https://github.com/DaZombieKiller/TalesOfTools/releases/download/1.8/BerseriaNameDumper.zip) from TalesOfTools.  Put winmm.dll in the game's base folder (same folder with `Tales of Berseria.exe`) and load the game, then make the character appear on screen.  Quit the game, and look in the file log `name_db.txt` it created to find the model.  Often the skeleton is loaded at around the same time, assuming it has not been loaded previously (because the dll only adds *new* names that are not already on the list).
+If the character you are modding is not in the table, you will have to find the skeleton file (or any compatible file).  There are two ways to find a skeleton.  First, the most accurate way is to use [the Berseria Name Dumper](https://github.com/DaZombieKiller/TalesOfTools/releases/download/1.8/BerseriaNameDumper.zip) from TalesOfTools.  Put `winmm.dll` in the game's base folder (same folder with `Tales of Berseria.exe`) and load the game, then make the character appear on screen.  Quit the game, and look in the file log `name_db.txt` it created to find the model.  Often the skeleton is loaded at around the same time, assuming it has not been loaded previously (because the dll only adds *new* names that are not already on the list).
 
-The second way is to copy all the .TOMDLB_D files starting with `CHR_BONE` into the folder with your model and use the exporter, and it will use any file that is compatible.  The skeleton will probably be the wrong size, but the model will export.
+The second way is to copy all the `.TOMDLB_D` files starting with `CHR_BONE` into the folder with your model and use the exporter, and it will use any file that is compatible.  The skeleton will probably be the wrong size, but the model will export.
 
-So, to sum up, we will be modding CHR_VEL_HUM_000_CHEST_MI (Velvet's costume / body), so we need `{COMMON}/common/TOMDLB_D/CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D`, `{COMMON}/common/TOMDLP_P/CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P`, and `{COMMON}/common/TOMDLB_D/CHR_BONE_LAI_ALL_000_MI.TOMDLB_D`.  (Don't worry about textures for now, we will find them in a minute.)
+So, to sum up, we will be modding `CHR_VEL_HUM_000_CHEST_MI` (Velvet's costume / body), so we need `{COMMON}/common/TOMDLB_D/CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D`, `{COMMON}/common/TOMDLP_P/CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P`, and `{COMMON}/common/TOMDLB_D/CHR_BONE_LAI_ALL_000_MI.TOMDLB_D`.  (Don't worry about textures for now, we will find them in a minute.)
 
 ### Decompiling the model
 
@@ -62,9 +62,9 @@ Make a folder somewhere, which I will refer to as the *work folder*, and copy th
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_04.png)
 
-Double click berseria_export_model.py and it will unpack your model.  When it is done, you will have a new folder, CHR_VEL_HUM_000_CHEST_MI with the unpacked model inside.
+Double click `berseria_export_model.py` and it will unpack your model.  When it is done, you will have a new folder, `CHR_VEL_HUM_000_CHEST_MI` with the unpacked model inside.
 
-*NOTE: Instead I actually recommend running berseria_export_model.py from the command line.*  Again, type ```cmd``` into the address bar of the windows explorer menu, then type:
+*NOTE: Instead I actually recommend running `berseria_export_model.py` from the command line.*  Again, type `cmd` into the address bar of the windows explorer menu, then type:
 
 ```
 python berseria_export_model.py CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D
@@ -74,9 +74,9 @@ Python will not report any errors if the script crashes when you double-click th
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_05.png)
 
-Inside the {Work Folder}/CHR_VEL_HUM_000_CHEST_MI/ folder, you will see 1. all the meshes (.fmt/.ib/.vb/.vgmap files), 2. the materials (material_info.json), 3. the mesh structure including bone palettes and material assignements (mesh_info.json), and 5. a list of all the linked files (including textures) used by this .TOMDLB_D (linked_files.json).
+Inside the `{Work Folder}/CHR_VEL_HUM_000_CHEST_MI/` folder, you will see 1. all the meshes (.fmt/.ib/.vb/.vgmap files), 2. the materials (`material_info.json`), 3. the mesh structure including bone palettes and material assignements (`mesh_info.json`), and 5. a list of all the linked files (including textures) used by this `.TOMDLB_D` (`linked_files.json`).
 
-*Textures are not kept in the .TOMDLB_D file.  Edit linked_files.json with Notepad or equivalent to see what the texture filenames are.  Note that while the linked files list point to .TOTEXB_D files, those are also linking dependency files, and the actual textures are in .TOTEXP_P files with identical names.  You can use `totexp_to_dds.py`, included in the model toolset, to convert them to .dds textures - discussed further below.*
+*Textures are not kept in the `.TOMDLB_D` file.  Open `linked_files.json` with Notepad or equivalent to see what the texture filenames are.  Note that while the linked files list point to `.TOTEXB_D` files, those are also linking dependency files, and the actual textures are in `.TOTEXP_P` files with identical names.  You can use `totexp_to_dds.py`, included in the model toolset, to convert them to `.dds` textures - discussed further below.*
 
 ## Re-compiling the model and loading it into the game
 
@@ -84,18 +84,18 @@ Inside the {Work Folder}/CHR_VEL_HUM_000_CHEST_MI/ folder, you will see 1. all t
 
 Before doing any mods, I am actually going to go through repacking the model.  This is a good exercise to make sure you know how to get working a model file from your unpacked model.  In addition, all subsequent mods below will refer back to this step.
 
-If you followed the above steps, you will have your original model files file, berseria_export_model.py, berseria_import_model.py, lib_fmtibvb.py, the pyffi_tstrip folder and the CHR_VEL_HUM_000_CHEST_MI folder which contains your model files.
+If you followed the above steps, you will have your original model files file, `berseria_export_model.py`, `berseria_import_model.py`, `lib_fmtibvb.py`, the `pyffi_tstrip` folder and the `CHR_VEL_HUM_000_CHEST_MI` folder which contains your model files.
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/02_01.png)
 
-*Note: The model importer expects working .TOMDLB_D / TOMDLP_P files to already be in the folder.  It will use the working .TOMDLB_D file as a template, and copy over portions of the .TOMDLB_D file that are not in the meshes / metadata folder.*
+*Note: The model importer expects working `.TOMDLB_D` / `TOMDLP_P` files to already be in the folder.  It will use the working `.TOMDLB_D` file as a template, and copy over portions of the `.TOMDLB_D` file that are not in the meshes / metadata folder.*
 
-Repack CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D by double-clicking berseria_import_model.py.
-*NOTE: Again I actually recommend running ```python berseria_import_model.py``` from the command line.*
+Repack `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D` by double-clicking `berseria_import_model.py`.
+*NOTE: Again I actually recommend running `python berseria_import_model.py` from the command line.*
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/02_02.png)
 
-If the repack was successful, there should now be shiny new CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D / CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P files in your folder!  (The originals will be backed up as CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D.bak / CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P.bak.)
+If the repack was successful, there should now be shiny new `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D` / `CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P` files in your folder!  (The originals will be backed up as `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D.bak` / `CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P.bak`.)
 
 ### Making a patch mod and loading it in the game
 
@@ -122,35 +122,35 @@ Tales of Berseria allow for making patch archive files to overwrite the original
 									.TOTEXP_P files go in this folder
 ```
 
-Put your new CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D and CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P in folders called `TOMDLB_D` and `TOMDLP_P`, inside a folder called `modfiles`, inside the `{Steam}\Tales of Berseria\GAMEDATA\PATCH\YOURMODNAMEHERE\GENERAL\COMMON\` folder (which I will call the "patch `{COMMON}` folder" for short).  Put tltool.exe in the patch `{COMMON}` folder next to modfiles.
+Put your new `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D` and `CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P` in folders called `TOMDLB_D` and `TOMDLP_P`, inside a folder called `modfiles`, inside the `{Steam}\Tales of Berseria\GAMEDATA\PATCH\YOURMODNAMEHERE\GENERAL\COMMON\` folder (which I will call the "patch `{COMMON}` folder" for short).  Put `tltool.exe` in the patch `{COMMON}` folder next to modfiles.
 
-Go into the command line in the patch `{COMMON}` folder by typing ```cmd``` into the address bar of the windows explorer menu.  Pack your modded assets with the following command:
+Go into the command line in the patch `{COMMON}` folder by typing `cmd` into the address bar of the windows explorer menu.  Pack your modded assets with the following command:
 
 ```
 tltool.exe pack modfiles .
 ```
 
-Load the game to see the result!
+There should be a new `FILEHEADER.TOFHDB` and `TLFILE.TLDAT` containing your mod files.  Load the game to see the result!
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_01.png)
 
-(Note, when distributing any mods, delete the `modfiles` folder and include only `FILEHEADER.TOFHDB` and `TLFILE.TLDAT` to save space.  Those files can be easily unpacked with tltool.exe.)
+(Note, when distributing any mods, delete the `modfiles` folder and include only `FILEHEADER.TOFHDB` and `TLFILE.TLDAT` to save space.  Those files can be easily unpacked with `tltool.exe`.)
 
 ## Basic Mesh Delete
 
 First, we will do a very simple mod - removing an entire submesh.  ***Blender is not involved***, but we will use it to *preview* what will happen.
 
-Load Velvet's meshes into Blender.  (File menu -> Import -> 3DMigoto raw buffers (.vb + .ib))  The meshes are in {Work Folder}/CHR_VEL_HUM_000_CHEST_MI/.  To maintain Blender's forward axis, set Forward Axis to Z-forward and Up Axis to Y-Up.
+Load Velvet's meshes into Blender.  (File menu -> Import -> 3DMigoto raw buffers (.vb + .ib))  The meshes are in `{Work Folder}/CHR_VEL_HUM_000_CHEST_MI/`.  To maintain Blender's forward axis, set Forward Axis to Z-forward and Up Axis to Y-Up.
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/03_01.png)
 
 *Note: The game engine and Blender interpret the X-axis in opposite directions, so what is on the left in Blender will be on the right in the game and vice-versa.*
 
-13_GANTLET0_VEL_HUM_000_MISHAPE.vb and 14_GANTLET0_VEL_HUM_000_MISHAPE.vb her gauntlet, we will delete those.  *For this mod we do not need Blender at all, except to identify the mesh.*
+`13_GANTLET0_VEL_HUM_000_MISHAPE.vb` and `14_GANTLET0_VEL_HUM_000_MISHAPE.vb` are her gauntlet, we will delete those.  *For this mod we do not need Blender at all, except to identify the mesh.*
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/03_02.png)
 
-Go into {Work Folder}/CHR_VEL_HUM_000_CHEST_MI/ and delete 13_GANTLET0_VEL_HUM_000_MISHAPE.vb and 14_GANTLET0_VEL_HUM_000_MISHAPE.vb.  (I recommend backing up your files first.)
+Go into `{Work Folder}/CHR_VEL_HUM_000_CHEST_MI/` and delete `13_GANTLET0_VEL_HUM_000_MISHAPE.vb` and `14_GANTLET0_VEL_HUM_000_MISHAPE.vb`.  (I recommend backing up your files first.)
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/03_03.png)
 
@@ -164,13 +164,13 @@ This time I want to shorten Velvet's cape.  This will not be as easy as removing
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/04_01.png)
 
-The belt is part of 23_CHEST0_VEL_HUM_000_MISHAPE.vb.  Select 23_CHEST0_VEL_HUM_000_MISHAPE.vb, go into Edit Mode, [select the parts of the belt you want to delete](https://www.youtube.com/watch?v=g9ocIJwPJeg) in Blender, and delete.  (Again, this is not a Blender tutorial, although the basic steps are below.  Please watch the video linked above or reference any Blender tutorial you like.)
+The cape is part of `23_CHEST0_VEL_HUM_000_MISHAPE.vb`.  Select `23_CHEST0_VEL_HUM_000_MISHAPE.vb`, go into Edit Mode, [select the parts of the belt you want to delete](https://www.youtube.com/watch?v=g9ocIJwPJeg) in Blender, and delete.  (Again, this is not a Blender tutorial, although the basic steps are below.  Please watch the video linked above or reference any Blender tutorial you like.)
 
 > *Step by step:* (Video tutorial [here](https://www.youtube.com/watch?v=g9ocIJwPJeg))
 
 > A. In the [*Topbar*](https://docs.blender.org/manual/en/latest/interface/window_system/topbar.html), go into the Layout workspace (tabs at top -> Layout), if you are not already there.  Make sure you are in the [3D Viewport](https://docs.blender.org/manual/en/latest/editors/3dview/introduction.html) (Shift-F5).  In the upper left you can see the current mode, which is likely Object Mode.  If you are not in Object Mode, [switch into Object Mode](https://docs.blender.org/manual/en/latest/editors/3dview/modes.html) (from the drop down, or Ctrl-Tab)
 
-> B. In the [*Outliner*](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html), aka the box in the upper right with all the meshes and other objects, hide all the meshes except Agnès's belt/purse/legs (2_chr5001_body_setup36_00.vb).  Select each one and press H (or click the eye icon on the right).  Select 2_chr5001_body_setup36_00.vb.  Agnès' belt/purse/legs should now be selected.  Change Object Mode to Edit Mode with the upper left dropdown in the viewport.
+> B. In the [*Outliner*](https://docs.blender.org/manual/en/latest/editors/outliner/introduction.html), aka the box in the upper right with all the meshes and other objects, hide all the meshes except Velvet's cape (`23_CHEST0_VEL_HUM_000_MISHAPE.vb`).  Select each one and press H (or click the eye icon on the right).  Select 23_CHEST0_VEL_HUM_000_MISHAPE.vb.  Velvet's cape should now be selected.  Change Object Mode to Edit Mode with the upper left dropdown in the viewport.
 
 > C. Three icons will appear directly to the right of Edit Mode, which are Vertex Select, Edge Select and Face Select modes.  Switch to Face Select mode.
 
@@ -188,11 +188,11 @@ The belt is part of 23_CHEST0_VEL_HUM_000_MISHAPE.vb.  Select 23_CHEST0_VEL_HUM_
 
 Go back into Object Mode.
 
-Export the mesh.  File menu -> Export -> 3DMigoto raw buffers (.vb + .ib)  Overwrite the original 23_CHEST0_VEL_HUM_000_MISHAPE.vb.  (Again, I recommend backing up your files first.)
+Export the mesh.  File menu -> Export -> 3DMigoto raw buffers (.vb + .ib)  Overwrite the original `23_CHEST0_VEL_HUM_000_MISHAPE.vb`.  (Again, I recommend backing up your files first.)
 
-*Note:* If you are using the newer versions of the 3DMigoto plugin, it will output a .vb0 file instead of a .vb file.  ***DO NOT RENAME THIS FILE***.  The import script knows to look for .vb0 instead of .vb, and will refuse to load the file if it has been renamed back to a .vb file!
+*Note:* If you are using the newer versions of the 3DMigoto plugin, it will output a `.vb0` file instead of a `.vb` file.  ***DO NOT RENAME THIS FILE***.  The import script knows to look for `.vb0` instead of `.vb`, and will refuse to load the file if it has been renamed back to a `.vb` file!
 
-You will notice that there is a decoration on the lower cape that is part of her leather detail and metal detail meshes, 07_CHEST0_VEL_HUM_000_MISHAPE.vb and 12_CHEST0_VEL_HUM_000_MISHAPE.vb, respectively.  Repeat steps 1-3 for 07_CHEST0_VEL_HUM_000_MISHAPE.vb and 12_CHEST0_VEL_HUM_000_MISHAPE.vb, removing only the decoration on the bottom of the cape.
+You will notice that there is a decoration on the lower cape that is part of her leather detail and metal detail meshes, `07_CHEST0_VEL_HUM_000_MISHAPE.vb` and `12_CHEST0_VEL_HUM_000_MISHAPE.vb`, respectively.  Repeat the above steps for `07_CHEST0_VEL_HUM_000_MISHAPE.vb` and `12_CHEST0_VEL_HUM_000_MISHAPE.vb`, removing only the decoration on the bottom of the cape.
 
 [Compile and test your model.](#re-compiling-the-model)  Congratulations on your second mod!
 
@@ -200,19 +200,19 @@ You will notice that there is a decoration on the lower cape that is part of her
 
 ## Basic Texture Replacement
 
-This time I will change the color of Velvet's outfit (24_CHEST0_VEL_HUM_000_MISHAPE.vb and 25_RED0_VEL_HUM_000_MISHAPE.vb).
+This time I will change the color of Velvet's outfit (`24_CHEST0_VEL_HUM_000_MISHAPE.vb` and `25_RED0_VEL_HUM_000_MISHAPE.v`b).
 
-Open mesh_info.json in a text editor such as Notepad.  We can see that the same material is assigned to both meshes, and it is called `ALPHA3_VEL_HUM_000_MAT`.  *NOTE: You can change which material each mesh is assigned to here.*
+Open `mesh_info.json` in a text editor such as Notepad.  We can see that the same material is assigned to both meshes, and it is called `ALPHA3_VEL_HUM_000_MAT`.  *NOTE: You can change which material each mesh is assigned to here.*
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_01.png)
 
-Open material_info.json in the work folder.  Find "ALPHA3_VEL_HUM_000_MAT".  We can see the diffuse (basic coloring) texture is "CHR_VEL_HUM_000_ALPHA0_C".  (the first texture listed is the color texture.)
+Open `material_info.json` in the work folder.  Find `ALPHA3_VEL_HUM_000_MAT`.  We can see the diffuse (basic coloring) texture is `CHR_VEL_HUM_000_ALPHA0_C`.  (the first texture listed is the color texture.)
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_02.png)
 
-Grab CHR_VEL_HUM_000_ALPHA0_C.totexp_p from the unpacked files and put it in a folder with totexp_to_dds.py (from the model toolset).  Double-click totexp_to_dds.py to convert CHR_VEL_HUM_000_ALPHA0_C.totexp_p to CHR_VEL_HUM_000_ALPHA0_C.dds.
+Grab `CHR_VEL_HUM_000_ALPHA0_C.totexp_p` from the unpacked files and put it in a folder with `totexp_to_dds.py` (from the model toolset).  Double-click `totexp_to_dds.py` to convert `CHR_VEL_HUM_000_ALPHA0_C.totexp_p` to `CHR_VEL_HUM_000_ALPHA0_C.dds`.
 
-Open "CHR_VEL_HUM_000_ALPHA0_C.dds" and make your changes.  (Again, this is not a Paint.NET tutorial, but the basic steps are below.)
+Open `CHR_VEL_HUM_000_ALPHA0_C.dds` and make your changes.  (Again, this is not a Paint.NET tutorial, but the basic steps are below.)
 
 > Step by step:
 
@@ -220,7 +220,7 @@ Open "CHR_VEL_HUM_000_ALPHA0_C.dds" and make your changes.  (Again, this is not 
 
 > B. The texture is on a single layer, duplicate that layer (Ctrl-Shift-D).  You will now have two identical images on top of each other.  Select the upper layer, by clicking on it in the Layers window.  If you do not see the Layers window, press F7.  If you still cannot see it, press Ctrl-Shift-F7 to reset it to its default position in the lower right. ([Video tutorial on using layers here](https://www.youtube.com/watch?v=ttaCIhpDKR0).)
 
-> C. Select the pink parts of the image.  Press S to go into select mode, and to cycle between the four select modes (Rectangle select, lasso select, ellipse select and magic wand.  Select part of the area that you want to start.  Hold down the Ctrl key while selecting to *add* to your current selection, and the Alt key to *subtract* from your current selection.
+> C. Select the red parts of the image.  Press S to go into select mode, and to cycle between the four select modes (Rectangle select, lasso select, ellipse select and magic wand.  Select part of the area that you want to start.  Hold down the Ctrl key while selecting to *add* to your current selection, and the Alt key to *subtract* from your current selection.
 
 > D. Edit -> Invert selection (Ctrl-I), so that it is now selecting all the parts you do *not* want to change.  Edit -> Erase selection (Press Del), so that all those parts are gone.  Your image will not change, because those parts are still present on the lower layer!  (You can see this in the layers window.)
 
@@ -236,12 +236,12 @@ Save the file in .dds format.  Be sure to save in BC3 (Linear, DXT5) format if t
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_04.png)
 
-Put dds_to_totexp.py in the folder and run the script.  It will make a new CHR_VEL_HUM_000_ALPHA0_C.TOTEXB_D and CHR_VEL_HUM_000_ALPHA0_C.TOTEXP_P.
+Put `dds_to_totexp.py` in the folder and run the script.  It will make a new `CHR_VEL_HUM_000_ALPHA0_C.TOTEXB_D` and `CHR_VEL_HUM_000_ALPHA0_C.TOTEXP_P`.
 
-Put your new .TOTEXB_D and .TOTEXP_P files into the TOTEXB_D and TOTEXP_P folders of your modfiles folder, and [rebuild your mod TLFILE](#making-a-patch-mod-and-loading-it-in-the-game).
+Put your new `.TOTEXB_D` and `.TOTEXP_P` files into the `TOTEXB_D` and `TOTEXP_P` folders of your `modfiles` folder, and [rebuild your mod TLFILE](#making-a-patch-mod-and-loading-it-in-the-game).
 
 Congratulations on your third mod, you have made it to the end of the basic tutorial!
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_05.png)
 
-*Optional: Instead of overwriting the original, you can save as a new file, with a new filename.  Then update the name in material_info.json, and repack CHR_VEL_HUM_000_CHEST_MI.TOMDLB_P.  It will look for the new texture file instead.  You will want to use tltool.exe to check for filename hash collision (two different files with the same hash).  If you want one mesh to use the new texture while leaving the other meshes in the same model alone, you can copy the entire `ALPHA3_VEL_HUM_000_MAT` material, add it to the bottom of the file and give it a new name / internal ID.*
+*Optional: Instead of overwriting the original, you can save as a new file, with a new filename.  Then update the name in `material_info.json`, and repack `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_P`.  It will look for the new texture file instead.  You will want to use `tltool.exe` to check for filename hash collision (two different files with the same hash).  If you want one mesh to use the new texture while leaving the other meshes in the same model alone, you can copy the entire `ALPHA3_VEL_HUM_000_MAT` material, add it to the bottom of the file and give it a new name / internal ID.*
