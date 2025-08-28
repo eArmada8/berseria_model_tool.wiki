@@ -2,6 +2,8 @@
 
 Here is a basic modding tutorial for folks who want to get started modding characters in Tales of Berseria.  While I have written the toolset to accomodate complex modding, understanding what is going on under the hood is not necessary for most simple mods.  Here we will do a basic mesh delete, mesh modification (partial delete in this case) and texture replacement.  This tutorial does not have any major spoilers.
 
+[Click here](#changes-to-the-basic-tutorial-for-tales-of-zestiria) for details on how to adapt this tutorial to Tales of Zestiria.
+
 **Note that this is *not* a tutorial on how to use tools like Blender or Paint.NET.**  I will not be teaching basic universal skills - please refer to other tutorials such as those on YouTube etc.  I particularly recommend watching ["3DMigoto Costume Mod Tutorial for Fairy Tail (PC)"](https://www.youtube.com/watch?v=z2nvJzkwHHQ) by Ikaros; while it was made for 3DMigoto, I learned 90% of what I know from that video alone.  I will put some basic steps so that you can still follow along, even if you have no Blender skills, but this tutorial will be much easier with some basic skills.
 
 ## Basic Setup
@@ -236,7 +238,7 @@ Save the file in .dds format.  Be sure to save in BC3 (Linear, DXT5) format if t
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_04.png)
 
-Put `dds_to_totexp.py` in the folder and run the script.  It will make a new `CHR_VEL_HUM_000_ALPHA0_C.TOTEXB_D` and `CHR_VEL_HUM_000_ALPHA0_C.TOTEXP_P`.
+Put `dds_to_berseria_totexp_p.py` in the folder and run the script.  It will make a new `CHR_VEL_HUM_000_ALPHA0_C.TOTEXB_D` and `CHR_VEL_HUM_000_ALPHA0_C.TOTEXP_P`.
 
 Put your new `.TOTEXB_D` and `.TOTEXP_P` files into the `TOTEXB_D` and `TOTEXP_P` folders of your `modfiles` folder, and [rebuild your mod TLFILE](#making-a-patch-mod-and-loading-it-in-the-game).
 
@@ -245,3 +247,29 @@ Congratulations on your third mod, you have made it to the end of the basic tuto
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/05_05.png)
 
 *Optional: Instead of overwriting the original, you can save as a new file, with a new filename.  Then update the name in `material_info.json`, and repack `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_P`.  It will look for the new texture file instead.  You will want to use `tltool.exe` to check for filename hash collision (two different files with the same hash).  If you want one mesh to use the new texture while leaving the other meshes in the same model alone, you can copy the entire `ALPHA3_VEL_HUM_000_MAT` material, add it to the bottom of the file and give it a new name / internal ID.*
+
+### Changes to the basic tutorial for Tales of Zestiria
+
+The modding toolset does work with Tales of Zestiria, but there are a few differences to note in comparison to above.
+
+First, `tltool.exe` must be run in 32-bit mode, and does not require decryption.  Use `zest-names.txt` instead; download [here](https://github.com/eArmada8/berseria_model_tool/raw/refs/heads/main/doc/basic_tutorial_img/bers_names.txt).  Thank you to Meebo (Tales of ABCDE Discord) and DaZombieKiller for providing this file!
+
+The base assets are in `{Tales of Zestiria}\PK1\WIN\` (what I call the "base `{COMMON}` folder" above).
+
+Unpack the assets with the following command:
+```
+tltool.exe unpack --dictionary zest_names.txt FILEHEADER.TOFHDB TLFILE.TLDAT common --bit32
+```
+*NOTE: There are some models in `{Tales of Zestiria}\PK0\WIN\` as well, but very few and the character models in that archive seem to be test models.*
+
+For finding the skeleton, luckily for this game the names match.  (In fact the likely reason they do not match in Berseria is because the devs reused Zestiria skeletons for Berseria characters.)
+
+For modding the game, there is no `PATCH` folder system for Zestiria.  You must modify the original archives.
+
+First, instead of placing your `modfiles` folder in `{Tales of Berseria}/GAMEDATA/PATCH/YOURMODNAMEHERE/GENERAL/COMMON`, you will place that folder in `{Tales of Zestiria}/PK0/WIN/`.  Back up your original `FILEHEADER.TOFHDB` and `TLFILE.TLDAT`, and use the following command to insert the files in your `modfiles` folder into `FILEHEADER.TOFHDB` and `TLFILE.TLDAT`:
+```
+tltool.exe insert FILEHEADER.TOFHDB TLFILE.TLDAT modfiles --bit32
+```
+*See above for how to structure the `modfiles` folder to store your modded files*
+
+For making textures, use `dds_to_zesteria_totexp_p.py` in place of `dds_to_berseria_totexp_p.py`.
