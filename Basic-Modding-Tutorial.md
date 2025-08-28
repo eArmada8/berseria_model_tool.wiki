@@ -248,7 +248,7 @@ Congratulations on your third mod, you have made it to the end of the basic tuto
 
 *Optional: Instead of overwriting the original, you can save as a new file, with a new filename.  Then update the name in `material_info.json`, and repack `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_P`.  It will look for the new texture file instead.  You will want to use `tltool.exe` to check for filename hash collision (two different files with the same hash).  If you want one mesh to use the new texture while leaving the other meshes in the same model alone, you can copy the entire `ALPHA3_VEL_HUM_000_MAT` material, add it to the bottom of the file and give it a new name / internal ID.*
 
-### Changes to the basic tutorial for Tales of Zestiria
+## Changes to the basic tutorial for Tales of Zestiria
 
 The modding toolset does work with Tales of Zestiria, but there are a few differences to note in comparison to above.
 
