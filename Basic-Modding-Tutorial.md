@@ -266,7 +266,7 @@ For finding the skeleton, luckily for this game the names match.  (In fact the l
 
 For modding the game, there is no `PATCH` folder system for Zestiria.  You must modify the original archives.
 
-First, instead of placing your `modfiles` folder in `{Tales of Berseria}/GAMEDATA/PATCH/YOURMODNAMEHERE/GENERAL/COMMON`, you will place that folder in `{Tales of Zestiria}/PK0/WIN/`.  Back up your original `FILEHEADER.TOFHDB` and `TLFILE.TLDAT`, and use the following command to insert the files in your `modfiles` folder into `FILEHEADER.TOFHDB` and `TLFILE.TLDAT`:
+First, instead of placing your `modfiles` folder in `{Tales of Berseria}/GAMEDATA/PATCH/YOURMODNAMEHERE/GENERAL/COMMON`, you will place that folder in `{Tales of Zestiria}/PK1/WIN/`.  Back up your original `FILEHEADER.TOFHDB` and `TLFILE.TLDAT`, and use the following command to insert the files in your `modfiles` folder into `FILEHEADER.TOFHDB` and `TLFILE.TLDAT`:
 ```
 tltool.exe insert FILEHEADER.TOFHDB TLFILE.TLDAT modfiles --bit32
 ```
