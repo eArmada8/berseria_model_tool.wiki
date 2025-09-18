@@ -252,7 +252,7 @@ Congratulations on your third mod, you have made it to the end of the basic tuto
 
 The modding toolset does work with Tales of Zestiria, but there are a few differences to note in comparison to above.
 
-First, `tltool.exe` must be run in 32-bit mode, and does not require decryption.  Use `zest-names.txt` instead; download [here](https://github.com/eArmada8/berseria_model_tool/raw/refs/heads/main/doc/basic_tutorial_img/bers_names.txt).  Thank you to Meebo (Tales of ABCDE Discord) and DaZombieKiller for providing this file!
+First, `tltool.exe` must be run in 32-bit mode, and does not require decryption.  Use `zest-names.txt` instead; download [here](https://github.com/eArmada8/berseria_model_tool/raw/refs/heads/main/doc/basic_tutorial_img/zest_names.txt).  Thank you to Meebo (Tales of ABCDE Discord) and DaZombieKiller for providing this file!
 
 The base assets are in `{Tales of Zestiria}\PK1\WIN\` (what I call the "base `{COMMON}` folder" above).
 
