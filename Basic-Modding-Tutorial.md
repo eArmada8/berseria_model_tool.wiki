@@ -48,7 +48,7 @@ Finding the main model is fairly easy via file names, Velvet is `CHR_VEL_HUM_CHE
 | Velvet    | CHR_VEL_HUM_000_CHEST_MI | CHR_BONE_LAI_ALL_000_MI |
 | Eizen     | CHR_EIZ_TEN_000_CHEST_MI | CHR_BONE_DEZ_ALL_000_MI |
 | Eleanor   | CHR_ELN_GUR_000_CHEST_MI | CHR_BONE_ALI_ALL_000_MI |
-| Laphicet  | CHR_LFI_HUM_000_CHEST_MI | CHR_BONE_KAN_ALL_000_MI |
+| L-------  | CHR_LFI_HUM_000_CHEST_MI | CHR_BONE_KAN_ALL_000_MI |
 | Magilou   | CHR_MGL_HUM_000_CHEST_MI | CHR_BONE_ROS_ALL_000_MI |
 | Rokurou   | CHR_ROK_HUM_000_CHEST_MI | CHR_BONE_DEZ_ALL_000_MI |
 
