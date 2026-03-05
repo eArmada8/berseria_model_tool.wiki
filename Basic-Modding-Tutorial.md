@@ -4,6 +4,10 @@ Here is a basic modding tutorial for folks who want to get started modding chara
 
 [Click here](#changes-to-the-basic-tutorial-for-tales-of-zestiria) for details on how to adapt this tutorial to Tales of Zestiria.
 
+[Click here](#changes-to-the-basic-tutorial-for-tales-of-symphonia) for details on how to adapt this tutorial to Tales of Symphonia (PC).
+
+Details for Tales of Berseria Remastered will be placed in-line.  (I do not yet own the remaster so details are not fully confirmed, I will update eventually as-needed.)
+
 **Note that this is *not* a tutorial on how to use tools like Blender or Paint.NET.**  I will not be teaching basic universal skills - please refer to other tutorials such as those on YouTube etc.  I particularly recommend watching ["3DMigoto Costume Mod Tutorial for Fairy Tail (PC)"](https://www.youtube.com/watch?v=z2nvJzkwHHQ) by Ikaros; while it was made for 3DMigoto, I learned 90% of what I know from that video alone.  I will put some basic steps so that you can still follow along, even if you have no Blender skills, but this tutorial will be much easier with some basic skills.
 
 ## Basic Setup
@@ -26,6 +30,8 @@ First, let's get ourselves a model!  I want to mod Velvet's default costume toda
 
 First, we need to unpack the game assets.  The base assets are in `{Steam}\Tales of Berseria\GAMEDATA\BASE\CHUNK0\GENERAL\COMMON\` (which I will call the "base `{COMMON}` folder" for short).  Put `tltool.exe` in this folder along with `bers_names.txt` (see above for links).
 
+> For Tales of Berseria Remastered, the base assets are in `{Steam}\Tales of Berseria Remastered\Tales of Berseria Remastered_Game_Data\StreamingAssets\GAMEDATA\BASE\CHUNK0\GENERAL\COMMON\`
+
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_02.png)
 
 Go into the command line in the base `{COMMON}` folder by typing `cmd` into the address bar of the windows explorer menu.  Unpack the assets with the following command:
@@ -36,6 +42,8 @@ tltool.exe unpack --dictionary bers_names.txt --encrypted FILEHEADER.TOFHDA FILE
 This command unpacks all the files and then applies the names in the `bers_names.txt` dictionary.  Some files will still have hashed names; this is normal.
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/01_03.png)
+
+*NOTE: This command is also used to unpack mod files, but mod files will not have an encryption header, so leave `--encrypted FILEHEADER.TOFHDA` out of the command.*
 
 ### Finding the model files
 
@@ -111,20 +119,12 @@ Tales of Berseria allow for making patch archive files to overwrite the original
 				+---GENERAL
 					+---COMMON     <--- Put tltool.exe in this folder
 						+---modfiles
-							+---TOMDLB_D
-							|		.TOMDLB_D files go in this folder
-							|
-							+---TOMDLP_P
-							|		.TOMDLP_P files go in this folder
-							|
-							+---TOTEXB_D
-							|		.TOTEXB_D files go in this folder
-							|
-							+---TOTEXP_P
-									.TOTEXP_P files go in this folder
+							All modded files files go in this folder
 ```
 
-Put your new `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D` and `CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P` in folders called `TOMDLB_D` and `TOMDLP_P`, inside a folder called `modfiles`, inside the `{Steam}\Tales of Berseria\GAMEDATA\PATCH\YOURMODNAMEHERE\GENERAL\COMMON\` folder (which I will call the "patch `{COMMON}` folder" for short).  Put `tltool.exe` in the patch `{COMMON}` folder next to modfiles.
+Put your new `CHR_VEL_HUM_000_CHEST_MI.TOMDLB_D` and `CHR_VEL_HUM_000_CHEST_MI.TOMDLP_P` inside a folder called `modfiles`, inside the `{Steam}\Tales of Berseria\GAMEDATA\PATCH\YOURMODNAMEHERE\GENERAL\COMMON\` folder (which I will call the "patch `{COMMON}` folder" for short).  Put `tltool.exe` in the patch `{COMMON}` folder next to modfiles.
+
+> For Tales of Berseria Remastered, the COMMON folder should be `{Steam}\Tales of Berseria Remastered\Tales of Berseria Remastered_Game_Data\StreamingAssets\GAMEDATA\PATCH\GENERALHIRES\COMMON\` instead.
 
 Go into the command line in the patch `{COMMON}` folder by typing `cmd` into the address bar of the windows explorer menu.  Pack your modded assets with the following command:
 
@@ -240,7 +240,9 @@ Save the file in .dds format.  Be sure to save in BC3 (Linear, DXT5) format if t
 
 Put `dds_to_berseria_totexp_p.py` in the folder and run the script.  It will make a new `CHR_VEL_HUM_000_ALPHA0_C.TOTEXB_D` and `CHR_VEL_HUM_000_ALPHA0_C.TOTEXP_P`.
 
-Put your new `.TOTEXB_D` and `.TOTEXP_P` files into the `TOTEXB_D` and `TOTEXP_P` folders of your `modfiles` folder, and [rebuild your mod TLFILE](#making-a-patch-mod-and-loading-it-in-the-game).
+Put your new `.TOTEXB_D` and `.TOTEXP_P` files into your `modfiles` folder, and [rebuild your mod TLFILE](#making-a-patch-mod-and-loading-it-in-the-game).
+
+> For Tales of Berseria Remastered, the game can be very picky about the .dds file header.  If you cannot get it to start the game without crashing, try saving your texture as .png, and using [texconv](https://github.com/microsoft/DirectXTex/wiki/texconv) to convert it to .dds.
 
 Congratulations on your third mod, you have made it to the end of the basic tutorial!
 
@@ -252,7 +254,7 @@ Congratulations on your third mod, you have made it to the end of the basic tuto
 
 The modding toolset does work with Tales of Zestiria, but there are a few differences to note in comparison to above.
 
-First, `tltool.exe` must be run in 32-bit mode, and does not require decryption.  Use `zest-names.txt` instead; download [here](https://github.com/eArmada8/berseria_model_tool/raw/refs/heads/main/doc/basic_tutorial_img/zest_names.txt).  Thank you to Meebo (Tales of ABCDE Discord) and DaZombieKiller for providing this file!
+First, `tltool.exe` must be run in 32-bit mode, and does not require decryption.  Use `zest_names.txt` instead; download [here](https://github.com/eArmada8/berseria_model_tool/raw/refs/heads/main/doc/basic_tutorial_img/zest_names.txt).  Thank you to Meebo (Tales of ABCDE Discord) and DaZombieKiller for providing this file!
 
 The base assets are in `{Tales of Zestiria}\PK1\WIN\` (what I call the "base `{COMMON}` folder" above).
 
@@ -272,4 +274,51 @@ tltool.exe insert FILEHEADER.TOFHDB TLFILE.TLDAT modfiles --bit32
 ```
 *See above for how to structure the `modfiles` folder to store your modded files*
 
-For making textures, use `dds_to_zesteria_totexp_p.py` in place of `dds_to_berseria_totexp_p.py`.
+For making textures, use `dds_to_zestiria_totexp_p.py` in place of `dds_to_berseria_totexp_p.py`.
+
+## Changes to the basic tutorial for Tales of Symphonia
+
+The modding toolset does work with Tales of Symphonia (PC), but there are a few differences to note in comparison to above.
+
+### Decompiling and recompiling assets
+
+First, be sure to have the latest version of [tltool.exe](https://github.com/DaZombieKiller/TalesOfTools/releases), at least version 1.92 or above.
+
+First, `tltool.exe` must be run in 32-bit mode, and does not require decryption.  We also have a file map, so that folder structure is preserved.  Download [FILEDATABASE_ALL.TLFDBX](https://github.com/eArmada8/berseria_model_tool/raw/refs/heads/main/doc/basic_tutorial_img/FILEDATABASE_ALL.TLFDBX) - thank you to DaZombieKiller for constructing and providing this file!  (You can also use `symp_names.txt` instead if you prefer a similar format to zestiria/berseria; download [here](https://github.com/eArmada8/berseria_model_tool/raw/refs/heads/main/doc/basic_tutorial_img/symp_names.txt).
+
+The base assets are in `{Tales of Symphonia}\P12E\Data\TOS_Server\Archive\Release\R01\WIN\` (what I call the "base `{COMMON}` folder" above).
+
+Unpack the assets with the following command:
+```
+tltool.exe unpack FILEHEADER.TOFHDB TLFILE.TLDAT common --dictionary FILEDATABASE_ALL.TLFDBX --file-map --bit32
+```
+or, if you prefer the flat file structure, you can use symp_names this command instead: *(not recommended)*
+```
+tltool.exe unpack FILEHEADER.TOFHDB TLFILE.TLDAT common --dictionary symp_names.txt --bit32
+```
+
+You do not need to find the skeleton for models in this game.  The skeletons seem to all be internal.
+
+When inserting back into the game, Tales of Symphonia does support a patch, but it only supports a single patch.  The custome `FILEHEADER.TOFHDB` and `TLFILE.TLDAT` should be placed in `{Tales of Symphonia}\Files\WIN\PATCH\R01\WIN`.
+
+Put tltool.exe and your modfiles folder in the patch folder `{Tales of Symphonia}\Files\WIN\PATCH\R01\WIN`.  Go into the command line by typing `cmd` into the address bar of the windows explorer menu.  Pack your modded assets with the following command:
+
+```
+tltool.exe pack modfiles . --bit32
+```
+
+*See above for how to structure the `modfiles` folder to store your modded files*
+
+### Making textures
+
+For making textures, use `dds_to_zestiria_totexp_p.py` in place of `dds_to_berseria_totexp_p.py`.
+
+### Importing into Blender
+
+When importing into Blender, be sure to set directionality to +Y forward and -Z up.
+
+![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/basic_tutorial_img/06_01.png)
+
+### Miscellaneous
+
+Finally, currently there is no way to add meshes or materials, so we are stuck with the meshes and materials already in the models.  I will add a tutorial soon on how to combine meshes and textures to build more complex mods.
