@@ -26,6 +26,8 @@ You want to know how to get a model into Blender and through the compilation pro
 
 The first decision is which costume to mod!  I have decided that my mod will replace her default costume, which means I will be replacing `COLLET000_OBJ000.TOMDLB_D`/`COLLET000_OBJ000.TOMDLP_P` and the `COLLET000_PIC000_PIC000.TOTEXB_D`/`COLLET000_PIC000_PIC000.TOTEXP_P` texture (rather than the fair lady model `COLLET001` and its textures).  Therefore, I will call her Fair Lady dress the *donor* mesh, and her base outfit the *recipient* mesh (same for the textures).
 
+*Note: Tales of Symphonia has a separate model for combat, so when you are done with this tutorial, you will want to modify that model as well to match.*
+
 First be sure the two textures you are combining are both the same size.  (They do not have to be the same size, but it makes the math *much* easier.)
 
 I will be using Paint.NET to combine the textures.  I chose to start with the recipient texture, `COLLET000_PIC000_PIC000` first, but it doesn't matter which.  Open `COLLET000_PIC000_PIC000.dds` and expand the canvas *upward* (Image menu -> Canvas size or press `Ctrl-Shift-R`).  Here I am going from a height of 256 to 512, which makes room for the other 256x256 texture.
@@ -243,3 +245,5 @@ I then selected the UVs for the dress and shifted them to the left.  (Since they
 Much quicker than trying to carefully recolor the texture so that skin remained intact while the dress changed color!
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/texture_expansion_img/07_02.png)
+
+*Note:* Don't forget, Tales of Symphonia has a separate model for combat, so you will want to modify that model as well to match.
