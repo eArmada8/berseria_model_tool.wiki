@@ -299,9 +299,9 @@ tltool.exe unpack FILEHEADER.TOFHDB TLFILE.TLDAT common --dictionary symp_names.
 
 You do not need to find the skeleton for models in this game.  The skeletons seem to all be internal.
 
-When inserting back into the game, Tales of Symphonia does support a patch, but it only supports a single patch.  The custome `FILEHEADER.TOFHDB` and `TLFILE.TLDAT` should be placed in `{Tales of Symphonia}\Files\WIN\PATCH\R01\WIN`.
+When inserting back into the game, Tales of Symphonia does support a patch, but it only supports a single patch.  The custom `FILEHEADER.TOFHDB` and `TLFILE.TLDAT` should be placed in `{Tales of Symphonia}\Files\WIN\PATCH\R01\WIN\`.  If you are using the [d3d9.dll ModLoader](https://github.com/lifebottle/Tales-of-Symphonia-PC-Improvement-Mod/releases), you can insert multiple patches.  The custom `FILEHEADER.TOFHDB` and `TLFILE.TLDAT` should be placed in `{Tales of Symphonia}\mods\tlfile\{unique folder name}\`.
 
-Put tltool.exe and your modfiles folder in the patch folder `{Tales of Symphonia}\Files\WIN\PATCH\R01\WIN`.  Go into the command line by typing `cmd` into the address bar of the windows explorer menu.  Pack your modded assets with the following command:
+Put tltool.exe and your modfiles folder in the patch folder `{Tales of Symphonia}\Files\WIN\PATCH\R01\WIN` (or `{Tales of Symphonia}\mods\tlfile\{unique folder name}\` if you are using the mod loader).  Go into the command line by typing `cmd` into the address bar of the windows explorer menu.  Pack your modded assets with the following command:
 
 ```
 tltool.exe pack modfiles . --bit32
