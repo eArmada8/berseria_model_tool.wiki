@@ -49,18 +49,18 @@ This command unpacks all the files and then applies the names in the `bers_names
 
 The model files are in two parts: a `.TOMDLB_D` file and a `.TOMDLP_P` file (inside the `TOMDLB_D` folder and `TOMDLP_P` folder, respectively).  The texture files are also in two parts: a `.TOTEXB_D` file and a `.TOTEXP_P` file.  Additionally, character models (and presumably any other model using skeletal animation) have an external skeleton, which is another `.TOMDLB_D`/`.TOMDLP_P` file.  *We need both parts of the model for mesh editing, but we only need the `.TOMDLB_D` part for the external skeleton and the `.TOMDLP_P` file is actually completely empty.*
 
-Finding the main model is fairly easy via file names, Velvet is `CHR_VEL_HUM_CHEST_MI.TOMDLB_D` (and `CHR_VEL_HUM_CHEST_MI.TOMDLP_P`).  Finding the skeleton is not as easy because they are not internally linked.  Here are the skeletons for the six playable characters:
+Finding the main model is fairly easy via file names, Velvet is `CHR_VEL_HUM_CHEST_MI.TOMDLB_D` (and `CHR_VEL_HUM_CHEST_MI.TOMDLP_P`).  Finding the skeleton is not as easy because they are not internally linked.  (And specifically for Tales of Berseria, the names do not match because the skeletons are reused from Tales of Zestiria.)  Here are the skeletons for the six playable characters:
 
 | Character | Body Model               | External Skeleton       |
 | --------- | ------------------------ | ----------------------- |
 | Velvet    | CHR_VEL_HUM_000_CHEST_MI | CHR_BONE_LAI_ALL_000_MI |
 | Eizen     | CHR_EIZ_TEN_000_CHEST_MI | CHR_BONE_DEZ_ALL_000_MI |
 | Eleanor   | CHR_ELN_GUR_000_CHEST_MI | CHR_BONE_ALI_ALL_000_MI |
-| L-------  | CHR_LFI_HUM_000_CHEST_MI | CHR_BONE_KAN_ALL_000_MI |
+| L-------  | CHR_FIS_TEN_000_CHEST_MI | CHR_BONE_NMC_ALL_000_MI |
 | Magilou   | CHR_MGL_HUM_000_CHEST_MI | CHR_BONE_ROS_ALL_000_MI |
 | Rokurou   | CHR_ROK_HUM_000_CHEST_MI | CHR_BONE_DEZ_ALL_000_MI |
 
-If the character you are modding is not in the table, you will have to find the skeleton file (or any compatible file).  There are two ways to find a skeleton.  First, the most accurate way is to use [the Berseria Name Dumper](https://github.com/DaZombieKiller/TalesOfTools/releases/download/1.8/BerseriaNameDumper.zip) from TalesOfTools.  Put `winmm.dll` in the game's base folder (same folder with `Tales of Berseria.exe`) and load the game, then make the character appear on screen.  Quit the game, and look in the file log `name_db.txt` it created to find the model.  Often the skeleton is loaded at around the same time, assuming it has not been loaded previously (because the dll only adds *new* names that are not already on the list).
+If the character you are modding is not in the table, you will have to find the skeleton file (or any compatible file).  There are two ways to find a skeleton.  First, the most accurate way is to use [this table](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/berseria_model_parts.json).  The second most accurate way is to use [the Berseria Name Dumper](https://github.com/DaZombieKiller/TalesOfTools/releases/download/1.8/BerseriaNameDumper.zip) from TalesOfTools.  Put `winmm.dll` in the game's base folder (same folder with `Tales of Berseria.exe`) and load the game, then make the character appear on screen.  Quit the game, and look in the file log `name_db.txt` it created to find the model.  Often the skeleton is loaded at around the same time, assuming it has not been loaded previously (because the dll only adds *new* names that are not already on the list).
 
 The second way is to copy all the `.TOMDLB_D` files starting with `CHR_BONE` into the folder with your model and use the exporter, and it will use any file that is compatible.  The skeleton will probably be the wrong size, but the model will export.
 
