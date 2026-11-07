@@ -1,6 +1,10 @@
 # Texture expansion for merging meshes
 
-Time for a Symphonia-specific tutorial!  Well, this technique can be used with any game, but it is particularly useful in Tales of Symphonia because (at the moment) we are unable to add new meshes and textures to a model.  So unless we are completely replacing one mesh with another, learning to combine two meshes and two textures into one of each is an important skill.  Today we will be making this mod:
+Time for a Symphonia-specific tutorial!  Well, this technique can be used with any game, but it is particularly useful in Tales of Symphonia because previously we were unable to add new meshes and textures to a model.  So unless we are completely replacing one mesh with another, learning to combine two meshes and two textures into one of each is an important skill.
+
+*Note: Meshes and materials can now be added, so this skill is less important.  But it's still sometimes useful, so I will leave this tutorial up.*
+
+Today we will be making this mod:
 
 ![](https://github.com/eArmada8/berseria_model_tool/blob/main/doc/texture_expansion_img/01_01.png)
 
